@@ -11,7 +11,7 @@ Transfer-learning screening aid that flags blood-cell images likely to contain m
 ## How to run
 1. Open the notebook in Google Colab and choose a GPU runtime.
 2. Add Kaggle credentials as Colab secrets `KAGGLE_USERNAME` and `KAGGLE_KEY` (or upload `kaggle.json` when prompted).
-3. Run all cells. The notebook downloads [NIH Malaria Cell Images](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria), samples 2,000 images per class, trains, evaluates, and writes `best_resnet18.pt`, a TorchScript export, `model_config.json` (includes the chosen threshold), `metrics.json` and `report.md` to `/content/malaria`.
+3. Run all cells (on Kaggle: attach the dataset, set GPU and Internet on, then Run All; the dataset is found automatically). The notebook downloads [NIH Malaria Cell Images](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria), samples 2,000 images per class, trains, evaluates, and writes `best_resnet18.pt`, a TorchScript export, `model_config.json` (includes the chosen threshold), `metrics.json` and `report.md` to `/content/malaria`.
 
 ## Design choices
 - **Patient-grouped split.** Patient id comes from the filename prefix, so no patient appears in more than one of train, validation and test. This avoids optimistic metrics from leakage.
