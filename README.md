@@ -47,7 +47,28 @@ Follows the one-week plan from the case-study deck:
 
 ## Results
 
-> **Not yet filled in.** The final run on the real data has not been recorded here. After a complete run, add the test-set recall, precision, F1, number of missed infections and the chosen threshold from `metrics.json` / `report.md`.
+One run on Kaggle (GPU T4 x2), ResNet18, 4,000-image subset. Numbers below were read from the notebook output of that run, so re-running will give slightly different values.
+
+**Split** (grouped by patient): train 2,972 images (142 patients), validation 621 (29 patients), test 407 (29 patients). The test set is 32.7% parasitized (133 infected, 274 uninfected). The class mix differs between splits because whole patients are kept together.
+
+**Training.** The head-only stage reached about 0.84 validation accuracy. After fine-tuning the last block, the best checkpoint (epoch 5 of fine-tuning, validation loss 0.184) reached 0.944 validation accuracy and 0.934 recall at threshold 0.5. Validation loss rose after that, so early stopping ended training at epoch 8.
+
+**Threshold.** The validation-selected threshold for 95% recall was **0.25** (validation recall 0.952).
+
+**Held-out test set (n = 407, 133 infected):**
+
+| | Recall | Precision | F1 | Specificity | AUC | Missed (FN) | False alarms (FP) |
+|---|---|---|---|---|---|---|---|
+| Threshold 0.50 | 0.917 | 0.938 | 0.928 | 0.971 | 0.986 | 11 | 8 |
+| **Threshold 0.25 (chosen)** | **0.940** | 0.906 | 0.923 | 0.953 | 0.986 | **8** | 13 |
+
+**How to read this**
+- **The 95% recall target was not met on the test set.** The tuned threshold gave 94.0% (125 of 133 infected cells caught, 8 missed). With only 133 infected cells the 95% confidence interval for that recall is roughly 89% to 97%, so the result is consistent with, but does not demonstrate, a 95% recall.
+- The model ranks cells well (AUC 0.986). Lowering the threshold from 0.5 to 0.25 caught 3 more infections at the cost of 5 more false alarms.
+- **Error review.** Several missed infections look like clean, unremarkable cells with a probability near 0, and some come from the same patients (for example C49 and C50 twice each). Some false alarms show a dark spot that looks like a parasite and may be label errors. This was judged by eye from the gallery and has not been checked by an expert.
+- Precision depends on how common infection is. The test set is 32.7% infected, so precision in a real lab with a different infection rate will differ.
+
+**Recommendation.** Not ready to pilot as a stand-alone tool. It could be piloted only as a prioritisation aid with every sample still reviewed by a technician, after re-checking recall on a larger, locally collected labelled set. Next steps: train on the full dataset, repeat with several different random splits to get a stable recall estimate, and have an expert review the missed infections.
 
 ## How this was built
 
@@ -58,7 +79,7 @@ Follows the one-week plan from the case-study deck:
 
 - **One dataset, one imaging setup.** Performance on other labs, microscopes, stains or smear types is unknown. Validate on the lab's own images before any pilot.
 - **Pre-cropped cells.** Real slides need a cell detector before this model can be used.
-- **Small test set.** About 600 test images means recall has a wide confidence interval, so report it as a range and not a single number.
+- **Small test set.** 407 test images (133 infected, 29 patients) means recall has a wide confidence interval, so report it as a range and not a single number.
 - **Subset only.** 4,000 of about 55,000 images were used, for speed.
 - **Label quality.** Labels come from the dataset's annotators and may contain errors.
 - **No clinical validation.** There is no prospective study, and it does not identify parasite species or stage.
