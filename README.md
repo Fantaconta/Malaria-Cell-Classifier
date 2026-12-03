@@ -11,6 +11,7 @@ A machine-learning model that looks at microscope images of single blood cells a
 | File | What it is |
 |---|---|
 | `Malaria_Cell_Classifier.ipynb` | The whole pipeline in one notebook: data subset, patient-grouped split, ResNet18 baseline and fine-tuning, recall-first evaluation, threshold tuning, model export, Gradio demo, report draft |
+| `Malaria_Cell_Classifier_Results_Presentation.pptx` | 15-slide presentation of the baseline run: problem, data, method, training curves, test results, error analysis, uncertainty, limitations and recommendation |
 | `Malaria_Screening_Upgrade_Pipeline.ipynb` | One notebook with two parts on the **same data and the same split**: Part A reproduces the baseline recipe, Part B fine-tunes that trained model further (progressive unfreezing, recall-weighted loss, test-time augmentation, safer threshold). Ends with a side-by-side comparison on the identical test images |
 | `Malaria_Recall_Booster.ipynb` | Improved variant aimed at raising and stabilising recall: progressive unfreezing, more data, recall-weighted loss, test-time augmentation, a safer threshold and multi-seed evaluation (see below) |
 | `Case_Study_Malaria_Cell_Classifier.pptx` | The case-study brief and one-week plan |
