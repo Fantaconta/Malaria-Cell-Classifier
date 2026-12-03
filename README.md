@@ -87,11 +87,6 @@ One run on Kaggle (GPU T4 x2), ResNet18, 4,000-image subset. Numbers below were 
 
 It writes `recall_booster_*` files (model, TorchScript, config, metrics JSON and a report) to the output folder. **No results from this notebook are recorded here yet.** Run it, then compare its test recall and confidence intervals with the baseline above. The two are not directly comparable because the data size, image size and splits differ.
 
-## How this was built
-
-- The notebook was written with help from Claude Code, an AI coding assistant, and tested end to end on **synthetic placeholder images** to check that the code runs. The assistant never had access to the real dataset, and no real-data result was produced outside the author's own Kaggle run.
-- The author ran the notebook on Kaggle with the real dataset attached and reviews the results.
-
 ## Limitations
 
 - **One dataset, one imaging setup.** Performance on other labs, microscopes, stains or smear types is unknown. Validate on the lab's own images before any pilot.
