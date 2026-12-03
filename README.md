@@ -11,6 +11,7 @@ A machine-learning model that looks at microscope images of single blood cells a
 | File | What it is |
 |---|---|
 | `Malaria_Cell_Classifier.ipynb` | The whole pipeline in one notebook: data subset, patient-grouped split, ResNet18 baseline and fine-tuning, recall-first evaluation, threshold tuning, model export, Gradio demo, report draft |
+| `Malaria_Recall_Booster.ipynb` | Improved variant aimed at raising and stabilising recall: progressive unfreezing, more data, recall-weighted loss, test-time augmentation, a safer threshold and multi-seed evaluation (see below) |
 | `Case_Study_Malaria_Cell_Classifier.pptx` | The case-study brief and one-week plan |
 
 ## Data
@@ -69,6 +70,20 @@ One run on Kaggle (GPU T4 x2), ResNet18, 4,000-image subset. Numbers below were 
 - Precision depends on how common infection is. The test set is 32.7% infected, so precision in a real lab with a different infection rate will differ.
 
 **Recommendation.** Not ready to pilot as a stand-alone tool. It could be piloted only as a prioritisation aid with every sample still reviewed by a technician, after re-checking recall on a larger, locally collected labelled set. Next steps: train on the full dataset, repeat with several different random splits to get a stable recall estimate, and have an expert review the missed infections.
+
+## Malaria Recall Booster (improved variant)
+
+`Malaria_Recall_Booster.ipynb` is a separate notebook that tries to push recall higher and make the estimate more trustworthy. It runs the same way on Kaggle (attach the dataset, GPU on, Internet on, Run All). Changes versus the baseline notebook:
+
+- **Progressive unfreezing in three stages.** Head only, then add `layer4`, then add `layer3`. Each stage has its own learning rates and cosine decay, and frozen BatchNorm layers stay in eval mode.
+- **More data.** 5,000 images per class (10,000), still grouped by patient.
+- **Recall-aware loss.** Infected cells are weighted 1.5x so a miss costs more than a false alarm.
+- **Checkpoint chosen by validation average precision**, not validation loss.
+- **Stronger augmentation, mixed precision, and test-time augmentation** over four flips.
+- **Safer threshold.** Tuned on validation for 97% recall, a margin above the 95% goal.
+- **Several seeds.** Three independent runs (new subset and patient split each time), reported with mean, spread, and 95% confidence intervals for recall, plus a pooled estimate.
+
+It writes `recall_booster_*` files (model, TorchScript, config, metrics JSON and a report) to the output folder. **No results from this notebook are recorded here yet.** Run it, then compare its test recall and confidence intervals with the baseline above. The two are not directly comparable because the data size, image size and splits differ.
 
 ## How this was built
 
