@@ -12,15 +12,15 @@
 
 | | Recall | Precision | F1 | Missed (FN) | False alarms (FP) |
 |---|---|---|---|---|---|
-| Threshold 0.50 | 1.000 | 0.545 | 0.706 | 0.0 | 5.0 |
-| Tuned threshold 0.58 | 1.000 | 1.000 | 1.000 | 0.0 | 0.0 |
+| Threshold 0.50 | 1.000 | 0.545 | 0.706 | 0 | 5 |
+| Tuned threshold 0.58 | 1.000 | 1.000 | 1.000 | 0 | 0 |
 
 ROC AUC 1.000.
 
 **Limitations.**
 - One dataset from one source (thin smears, one staining and imaging setup). Performance on other labs, microscopes, stains or smear types is unknown.
 - Images are pre-segmented single cells. Real slides need a cell detector first.
-- Test set is small: recall has a wide confidence interval (0.0 misses out of 6.0 positives). Report it as a range, not a point value.
+- Test set is small: recall has a wide confidence interval (0 misses out of 6 positives). Report it as a range, not a point value.
 - Subset used for speed; the full dataset may improve results.
 - Labels come from the dataset's annotators and may contain errors.
 - No prospective, clinical or per-parasite-species validation.
